@@ -1,0 +1,23 @@
+body{display:flex;align-items:center;justify-content:center;padding:20px}
+.box{position:relative;z-index:1;width:100%;max-width:430px;background:#fff;border:3px solid var(--line);border-radius:26px;padding:26px 24px 22px;box-shadow:0 10px 0 #efe6c8,0 18px 40px rgba(60,90,60,.15)}
+.brand{text-align:center;margin-bottom:6px}
+.brand a{font:400 30px Pacifico,cursive;color:var(--leaf-d);text-decoration:none}
+.brand .em{font-size:44px;display:block}
+.tabs{display:flex;background:#f1ecd6;border-radius:16px;padding:4px;margin:14px 0 18px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:12px;padding:10px;font:800 16px Nunito,sans-serif;color:#7a6a40;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--leaf-d);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+label{display:block;font-weight:800;font-size:14px;margin:12px 0 4px}
+.inp{position:relative}
+input[type=email],input[type=password],input[type=text]{width:100%;padding:13px 14px;border-radius:14px;border:3px solid #ddd2ab;font:600 16px Nunito,sans-serif;background:#fffdf5;outline:none;color:var(--ink)}
+input:focus{border-color:var(--leaf)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;cursor:pointer;padding:4px 8px}
+.hint{font-size:13px;color:#7b8a7c;margin:5px 2px 0}
+.bar{height:6px;border-radius:4px;background:#eee6c9;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .25s,background .25s}
+.chk{display:flex;gap:9px;align-items:flex-start;font-weight:600;font-size:14px;margin:14px 0 0}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--leaf-d)}
+.msg{min-height:20px;margin:12px 2px 0;font-weight:700;font-size:14px;color:var(--rose)}
+.msg.ok{color:var(--leaf-d)}
+.go{width:100%;margin-top:8px}
+.lnk{display:block;text-align:center;margin-top:14px;font-weight:700;font-size:14px;background:none;border:0;color:var(--leaf-d);cursor:pointer;width:100%;font-family:inherit}
+.verify{text-align:center}.verify p{margin:8px 0 14px}.verify .btn{margin:5px}
+.warn{background:#fff3cd;border:2px solid #f0d58a;border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;margin-bottom:12px}
