@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Вход — Snail Tamagotchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="grass"></div>
+<main class="box">
+  <div class="brand"><span class="em">🐌</span><a href="index.html">Snail Tamagotchi</a></div>
+
+  <div id="cfgWarn" class="warn" hidden>Firebase ещё не настроен. Открой <b>js/core/firebase-config.js</b> и вставь ключи (см. README).</div>
+
+  <section id="formView">
+    <div class="tabs" id="tabs"><button type="button" data-m="login" class="on">Вход</button><button type="button" data-m="register">Регистрация</button></div>
+    <form id="f" novalidate autocomplete="on">
+      <div id="rowNick" hidden><label for="nick">Как тебя зовут</label><input id="nick" type="text" maxlength="20" autocomplete="nickname" placeholder="Например, Лучик"></div>
+      <label for="email">Почта</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+      <div id="rowPass"><label for="pass">Пароль</label>
+        <div class="inp"><input id="pass" type="password" autocomplete="current-password" placeholder="Не короче 8 символов" required><button type="button" class="eye" data-eye="pass" aria-label="Показать пароль">👁️</button></div>
+        <div id="strength" hidden><div class="bar"><i></i></div><div class="hint" id="strengthT"></div></div>
+      </div>
+      <div id="rowPass2" hidden><label for="pass2">Повтори пароль</label>
+        <div class="inp"><input id="pass2" type="password" autocomplete="new-password" placeholder="Ещё раз"><button type="button" class="eye" data-eye="pass2" aria-label="Показать пароль">👁️</button></div></div>
+      <label class="chk" id="rowTerms" hidden><input type="checkbox" id="terms"><span>Мне есть 13 лет, и я согласен(на) хранить игровой прогресс в аккаунте.</span></label>
+      <div class="msg" id="msg" role="alert"></div>
+      <button class="btn go" id="go" type="submit">Войти</button>
+      <button class="lnk" id="forgot" type="button">Забыл(а) пароль?</button>
+      <button class="lnk" id="backLogin" type="button" hidden>← Назад ко входу</button>
+    </form>
+  </section>
+
+  <section id="verifyView" class="verify" hidden>
+    <h2 style="margin:6px 0">Подтверди почту 📬</h2>
+    <p>Мы отправили письмо со ссылкой на <b id="vMail"></b>. Нажми на ссылку в письме, потом вернись сюда.</p>
+    <button class="btn" id="vDone" type="button">Я подтвердил(а)</button>
+    <button class="btn ghost" id="vResend" type="button">Отправить ещё раз</button>
+    <div class="msg" id="vMsg"></div>
+    <button class="lnk" id="vOut" type="button">Выйти из аккаунта</button>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/core/firebase-config.js"></script>
+<script src="js/core/firebase-init.js"></script>
+<script src="js/pages/auth.js"></script>
+</body>
+</html>
