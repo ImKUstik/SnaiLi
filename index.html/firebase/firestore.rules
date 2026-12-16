@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    // админ = у него есть документ admins/<его UID>.
+    // Такие документы можно создавать ТОЛЬКО руками в консоли Firebase (из приложения запись запрещена).
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;   // человек может узнать только про себя
+      allow write: if false;
+    }
+
+    // сохранение игры: у каждого игрока свой документ
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['save', 'ts', 'v', 'email', 'nick'])
+        && request.resource.data.save is string
+        && request.resource.data.save.size() < 900000
+        && request.resource.data.ts is number;
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // всё остальное закрыто
+    match /{document=**} { allow read, write: if false; }
+  }
+}
