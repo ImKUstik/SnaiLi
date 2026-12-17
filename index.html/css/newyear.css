@@ -1,0 +1,68 @@
+/* Новогодний ивент */
+#nySnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#nytree{pointer-events:none;width:100%;height:100%}
+#btnNY{position:relative}
+#btnNY .nydot{display:none;position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff4d4d;border:2px solid #fff}
+#btnNY.nyhot .nydot{display:block}
+#btnNY.nyhot{animation:nyhop 1.6s ease-in-out infinite}
+@keyframes nyhop{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
+
+/* новогодние часы + отрывной календарь (слева) */
+.nyclock{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:20px;cursor:pointer;position:relative;
+ background:linear-gradient(180deg,#fff9ea,#ffeccb);border:3px solid #b3262f;box-shadow:0 0 0 3px #1f6b3a,0 8px 0 #7a1a22,0 14px 22px rgba(90,20,20,.28)}
+.nyclock::before{content:"🎄";position:absolute;left:-10px;top:-14px;font-size:24px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.nyclock::after{content:"❄️";position:absolute;right:-6px;bottom:-12px;font-size:20px}
+.nycal{position:relative;width:60px;flex:0 0 60px;height:70px;perspective:300px}
+.nycal .rg{position:absolute;top:-6px;left:12px;width:7px;height:14px;border-radius:4px;background:linear-gradient(90deg,#999,#eee,#888);z-index:5;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.nycal .rg.r2{left:41px}
+.nycal .leaf{position:absolute;inset:0;border-radius:6px 6px 8px 8px;background:#fff;border:2px solid #d8d0b8;text-align:center;overflow:hidden;box-shadow:0 2px 0 #c9bf9d,0 5px 6px rgba(0,0,0,.2);transform-origin:50% 0}
+.nycal .leaf .mon{background:#c8283c;color:#fff;font:800 11px/16px Nunito,sans-serif;letter-spacing:1px;padding-top:3px}
+.nycal .leaf .day{font:900 31px/34px Rubik,Nunito,sans-serif;color:#2d3a2e}
+.nycal .leaf .wd{font:700 9px/10px Nunito,sans-serif;color:#7a5230}
+.nycal .leaf.tear{z-index:4;animation:nytear 1.6s ease-in forwards}
+@keyframes nytear{0%{transform:none}18%{transform:rotateX(-28deg) rotate(-3deg)}100%{transform:translate(-38px,150px) rotate(-38deg);opacity:0}}
+.nywatch{flex:1;min-width:0}
+.nywatch .face{border-radius:50%;aspect-ratio:1;max-width:96px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(circle at 50% 35%,#fff,#fff4de 70%);border:4px solid #1f6b3a;box-shadow:inset 0 0 0 3px #c8283c,0 3px 6px rgba(0,0,0,.2)}
+.nywatch .lbl{font:800 8.5px/1.05 Nunito,sans-serif;color:#7a5230;max-width:70px}
+.nywatch .big{font:900 25px/1 Rubik,Nunito,sans-serif;color:#c8283c;margin-top:1px}
+.nywatch .big span{font:800 11px Nunito,sans-serif;color:#1f6b3a}
+.nywatch .hms{font:700 11px/1.2 'Courier New',monospace;color:#2d3a2e;letter-spacing:.5px}
+@media (max-width:860px){.nyclock{padding:8px 10px}.nywatch .face{max-width:88px}}
+
+/* подарок от улитки и вспышки */
+.nygift{position:absolute!important;inset:auto!important;z-index:30;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:linear-gradient(#ff6a78,#d1202f);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 0 3px rgba(255,214,90,.6),0 6px 12px rgba(0,0,0,.35);animation:nygb 1.1s ease-in-out infinite}
+@keyframes nygb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.08)}}
+.nyfx{position:absolute!important;inset:auto!important;z-index:31;pointer-events:none;animation:nyfly 1.3s ease-out forwards}
+@keyframes nyfly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#btnNY.nyhot,.nygift{animation:none}}
+/* --- календарь подарков --- */
+.nygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:10px 0}
+.nydoor{aspect-ratio:1;border-radius:14px;border:2px solid #cfe3d4;background:#f4fbf6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;cursor:pointer;padding:0}
+.nydoor b{font-size:13px;color:#2c6b3f}.nydoor span{font-size:22px;line-height:1}
+.nydoor.lock{opacity:.55;cursor:default}.nydoor.open{background:#fff;border-color:#9fd3ad}
+.nydoor.can{background:linear-gradient(#fff2f2,#ffe0e3);border-color:#e8737f;animation:nygb 1.6s ease-in-out infinite}
+.nydoor.rare{border-color:#e6b422;box-shadow:inset 0 0 0 2px #fff0b3}.nydoor.rare.lock{opacity:.7}
+/* --- украшение ёлки --- */
+#nyOv{position:absolute!important;inset:0!important;z-index:45;touch-action:none;cursor:grab}
+#nyTray{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;width:min(96vw,560px);background:rgba(255,255,255,.96);border:3px solid #2f8d4d;border-radius:18px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#nyTray .nyth{font-size:12.5px;color:#456;margin-bottom:6px;text-align:center}
+#nyTray .nytr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.nyti{position:relative;width:46px;height:46px;border-radius:12px;background:#f1fff5;border:2px solid #9fd3ad;display:flex;align-items:center;justify-content:center;font-size:26px;touch-action:none;cursor:grab;user-select:none}
+.nyti i{position:absolute;right:-4px;bottom:-4px;background:#d33;color:#fff;border-radius:9px;font:700 11px/1 sans-serif;padding:2px 4px;font-style:normal}
+.nyghost{position:fixed;z-index:80;pointer-events:none;font-size:34px;transform:translate(-50%,-50%)}
+/* --- салют --- */
+#nyFw{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+/* --- снежинки под монетами --- */
+.ccol{display:flex;flex-direction:column;gap:3px;align-items:stretch}
+#nyFl{background:linear-gradient(#f2fbff,#d6efff);border-color:#8cc8ee;color:#1b5f8a;cursor:pointer;font-size:.9em;padding-top:2px;padding-bottom:2px}
+#nyFl[hidden]{display:none}
+/* --- колесо фортуны --- */
+.nywheel{position:relative;width:260px;height:270px;margin:10px auto 0}
+.nywheel canvas{display:block;margin-top:10px;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.nypin{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:30px;color:#d33;z-index:3;text-shadow:0 2px 0 #fff;line-height:1}
+/* --- ивентовые террариумы: оттенок карты-основы --- */
+#terr[data-nyt=ny_frost] #tbg,#terr[data-nyt=ny_frost] #scene,#terr[data-nyt=ny_frost] #tfg,#terr[data-nyt=ny_frost] #sky{filter:hue-rotate(150deg) saturate(.85) brightness(1.18)}
+#terr[data-nyt=ny_cozy] #tbg,#terr[data-nyt=ny_cozy] #scene,#terr[data-nyt=ny_cozy] #tfg,#terr[data-nyt=ny_cozy] #sky{filter:sepia(.45) saturate(1.35) brightness(1.02)}
+#terr[data-nyt=ny_night] #tbg,#terr[data-nyt=ny_night] #scene,#terr[data-nyt=ny_night] #tfg,#terr[data-nyt=ny_night] #sky{filter:hue-rotate(-30deg) saturate(1.2) brightness(.9)}
+#terr[data-nyt=ny_pine] #tbg,#terr[data-nyt=ny_pine] #scene,#terr[data-nyt=ny_pine] #tfg,#terr[data-nyt=ny_pine] #sky{filter:hue-rotate(25deg) saturate(.5) brightness(1.1)}
